@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Продавец — PayVault</title>
+  <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/base.css?v=13">
+  <link rel="stylesheet" href="../css/layout.css?v=13">
+  <link rel="stylesheet" href="../css/components.css?v=13">
+  <link rel="stylesheet" href="../css/seller.css?v=13">
+  <link rel="stylesheet" href="../css/responsive.css?v=13">
+</head>
+<body data-page="seller">
+  <!-- Шапка сайта -->
+  <header class="header">
+    <div class="container header__inner">
+      <div class="header__left">
+        <a href="index.html" class="logo" title="На главную PayVault">
+          <img src="../images/logo.svg" alt="PayVault" class="logo__icon" width="28" height="28">
+          <span class="logo__text">Pay<span class="logo__accent">Vault</span></span>
+        </a>
+
+        <div class="header-search">
+          <svg class="header-search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            id="globalSearchInput"
+            class="header-search__input"
+            placeholder="Поиск по 20+ играм, сервисам и лотам..."
+            autocomplete="off"
+          >
+          <div id="searchAutocomplete" class="autocomplete hidden"></div>
+        </div>
+
+        <a href="help.html" class="header__link header__link--help">Помощь</a>
+      </div>
+
+      <nav class="header__nav" aria-label="Разделы пользователя">
+        <a href="purchases.html" class="header__link">
+          Покупки
+          <span class="badge" id="purchasesBadge">1</span>
+        </a>
+        <a href="sales.html" class="header__link">
+          Продажи
+          <span class="badge badge--muted" id="salesBadge">2</span>
+        </a>
+        <a href="messages.html" class="header__link">
+          Сообщения
+          <span class="badge" id="messagesBadge">1</span>
+        </a>
+        <a href="finance.html" class="header__link header__link--finance">
+          Финансы
+          <span class="balance-pill" id="headerBalance">4 500 ₽</span>
+        </a>
+
+        <div class="currency-selector">
+          <label for="currencySelect" class="sr-only">Валюта</label>
+          <select id="currencySelect" class="currency-select" title="Регион и валюта">
+            <option value="RUB" selected>RUB ₽</option>
+            <option value="KZT">KZT ₸</option>
+            <option value="BYN">BYN Br</option>
+            <option value="UAH">UAH ₴</option>
+          </select>
+        </div>
+
+        <a href="seller.html?seller=TestCustomer" class="user-chip" data-profile-link title="Мой профиль продавца">
+          <span class="status-dot status-dot--online"></span>
+          <span class="user-chip__name">TestCustomer</span>
+        </a>
+      </nav>
+
+      <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <!-- Мобильное меню -->
+    <div class="mobile-menu hidden" id="mobileMenu">
+      <div class="container mobile-menu__inner">
+        <a href="purchases.html" class="mobile-menu__link">Покупки</a>
+        <a href="sales.html" class="mobile-menu__link">Продажи</a>
+        <a href="messages.html" class="mobile-menu__link">Сообщения <span class="badge hidden" id="mobileMessagesBadge">0</span></a>
+        <a href="finance.html" class="mobile-menu__link">Финансы — <span id="mobileBalance">4 500 ₽</span></a>
+        <a href="seller.html?seller=TestCustomer" class="mobile-menu__link" data-profile-link>Мой профиль</a>
+        <a href="help.html" class="mobile-menu__link">Помощь и правила</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Основной контейнер страницы (до 1280px) -->
+  <main class="main">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Навигация">
+        <a href="index.html">Каталог</a>
+        <span>/</span>
+        <span>Продавец</span>
+        <span>/</span>
+        <strong id="crumbSeller">—</strong>
+      </nav>
+
+      <div class="info-box hidden" id="sellerNotFound">
+        Продавец не найден. Возможно, ссылка устарела или все объявления сняты с публикации.
+        <a href="index.html">Вернуться в каталог</a>
+      </div>
+
+      <div class="seller-grid" id="sellerGrid">
+        <aside class="surface-box seller-card">
+          <div class="seller-card__head">
+            <div class="seller-avatar seller-avatar--lg" id="sellerPageAvatar">PV</div>
+            <div>
+              <h1 class="seller-card__name" id="sellerPageName">Продавец</h1>
+              <div class="seller-card__status" id="sellerPageStatus"></div>
+            </div>
+          </div>
+
+          <div class="seller-stats">
+            <div class="seller-stat">
+              <span class="seller-stat__label">Рейтинг</span>
+              <strong class="seller-stat__value" id="sellerPageRating">—</strong>
+            </div>
+            <div class="seller-stat">
+              <span class="seller-stat__label">Отзывов</span>
+              <strong class="seller-stat__value" id="sellerPageReviews">—</strong>
+            </div>
+            <div class="seller-stat">
+              <span class="seller-stat__label">Лотов</span>
+              <strong class="seller-stat__value" id="sellerPageLots">—</strong>
+            </div>
+          </div>
+
+          <a class="btn btn--primary seller-card__btn" id="sellerChatBtn" href="messages.html">Написать продавцу</a>
+          <button type="button" class="btn btn--primary seller-card__btn hidden" id="sellerEditNameBtn">Редактировать профиль</button>
+          <div class="info-box seller-card__note" id="sellerCardNote">Сделки с этим продавцом защищены Безопасной сделкой PayVault.</div>
+        </aside>
+
+        <div class="seller-content">
+          <section class="surface-box">
+            <h2 class="catalog-section__heading">Лоты продавца</h2>
+            <div class="offers-table-wrap">
+              <table class="offers-table offers-table--clickable">
+                <thead>
+                  <tr>
+                    <th>Описание</th>
+                    <th>Наличие</th>
+                    <th style="text-align:right;">Цена</th>
+                  </tr>
+                </thead>
+                <tbody id="sellerLotsBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="surface-box" id="sellerReviewsSection">
+            <div class="seller-block-head">
+              <h2 class="catalog-section__heading">Отзывы покупателей</h2>
+              <span class="seller-info__meta" id="sellerReviewsSummary"></span>
+            </div>
+            <div class="seller-reviews-list" id="sellerReviewsList"></div>
+            <p class="seller-reviews-note" id="sellerReviewsNote"></p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Модальное окно редактирования профиля -->
+  <div class="modal-backdrop hidden" id="nicknameModal">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 class="modal__title">Редактирование профиля</h3>
+        <button type="button" class="modal__close" id="closeNicknameModal" aria-label="Закрыть">&times;</button>
+      </div>
+      <div class="modal__body">
+        <p class="modal__desc">Обновите ник — он сразу появится в шапке сайта, на странице профиля и в ваших объявлениях.</p>
+        <div class="profile-edit-preview">
+          <span class="seller-avatar profile-edit-preview__avatar">
+            <span id="nicknamePreviewInitials">TE</span>
+            <span class="status-dot status-dot--online"></span>
+          </span>
+          <div class="profile-edit-preview__text">
+            <strong id="nicknamePreviewName">TestCustomer</strong>
+            <span class="seller-info__meta">Так вас видят покупатели</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="nicknameInput">Ник</label>
+          <input type="text" id="nicknameInput" class="form-control" maxlength="20" placeholder="Например: ShadowTrader" autocomplete="off">
+        </div>
+        <p class="modal__hint">От 3 до 20 символов: буквы, цифры, «_» и «-». Ник не должен совпадать с ником другого продавца.</p>
+        <p class="nickname-error hidden" id="nicknameError"></p>
+      </div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn--secondary" id="cancelNicknameBtn">Отмена</button>
+        <button type="button" class="btn btn--primary" id="saveNicknameBtn">Сохранить изменения</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Всплывающее уведомление -->
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <!-- Подвал сайта -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__left">
+        <span class="footer__brand">ООО «ПэйВолт» (PayVault)</span>
+        <span class="footer__copy">© 2026 payvault-market.ru — Безопасная биржа игровых товаров и цифровых сервисов для РФ и СНГ</span>
+      </div>
+      <div class="footer__links">
+        <a href="help.html">Правила площадки</a>
+        <a href="help.html">Безопасная сделка</a>
+        <a href="help.html">Пользовательское соглашение</a>
+        <a href="help.html">Контакты</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/data.js?v=13"></script>
+  <script src="../js/app.js?v=13"></script>
+</body>
+</html>

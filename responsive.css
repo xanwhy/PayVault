@@ -1,0 +1,88 @@
+/* ==========================================================================
+   PayVault — адаптивность
+   Планшеты, смартфоны и экраны от 320px.
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .directory-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .deal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header__link--help,
+  .user-chip {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .directory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .header__nav {
+    display: none;
+  }
+
+  .burger-btn {
+    display: flex;
+  }
+
+  .header-search {
+    max-width: none;
+  }
+
+  .finance-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .messenger-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dialogs-list {
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .escrow-showcase {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .cash-machine {
+    justify-self: center;
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 480px) {
+  .directory-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .surface-box {
+    padding: 14px;
+  }
+
+  .popular-head {
+    align-items: flex-start;
+  }
+
+  .escrow-showcase {
+    padding: 14px;
+  }
+
+  .cash-machine__sum {
+    font-size: 24px;
+  }
+}
+}
+

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сообщения — PayVault</title>
+  <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/base.css?v=13">
+  <link rel="stylesheet" href="../css/layout.css?v=13">
+  <link rel="stylesheet" href="../css/components.css?v=13">
+  <link rel="stylesheet" href="../css/account.css?v=13">
+  <link rel="stylesheet" href="../css/responsive.css?v=13">
+</head>
+<body data-page="messages">
+  <!-- Шапка сайта -->
+  <header class="header">
+    <div class="container header__inner">
+      <div class="header__left">
+        <a href="index.html" class="logo" title="На главную PayVault">
+          <img src="../images/logo.svg" alt="PayVault" class="logo__icon" width="28" height="28">
+          <span class="logo__text">Pay<span class="logo__accent">Vault</span></span>
+        </a>
+
+        <div class="header-search">
+          <svg class="header-search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            id="globalSearchInput"
+            class="header-search__input"
+            placeholder="Поиск по 20+ играм, сервисам и лотам..."
+            autocomplete="off"
+          >
+          <div id="searchAutocomplete" class="autocomplete hidden"></div>
+        </div>
+
+        <a href="help.html" class="header__link header__link--help">Помощь</a>
+      </div>
+
+      <nav class="header__nav" aria-label="Разделы пользователя">
+        <a href="purchases.html" class="header__link">
+          Покупки
+          <span class="badge" id="purchasesBadge">1</span>
+        </a>
+        <a href="sales.html" class="header__link">
+          Продажи
+          <span class="badge badge--muted" id="salesBadge">2</span>
+        </a>
+        <a href="messages.html" class="header__link is-active">
+          Сообщения
+          <span class="badge" id="messagesBadge">1</span>
+        </a>
+        <a href="finance.html" class="header__link header__link--finance">
+          Финансы
+          <span class="balance-pill" id="headerBalance">4 500 ₽</span>
+        </a>
+
+        <div class="currency-selector">
+          <label for="currencySelect" class="sr-only">Валюта</label>
+          <select id="currencySelect" class="currency-select" title="Регион и валюта">
+            <option value="RUB" selected>RUB ₽</option>
+            <option value="KZT">KZT ₸</option>
+            <option value="BYN">BYN Br</option>
+            <option value="UAH">UAH ₴</option>
+          </select>
+        </div>
+
+        <a href="seller.html?seller=TestCustomer" class="user-chip" data-profile-link title="Мой профиль продавца">
+          <span class="status-dot status-dot--online"></span>
+          <span class="user-chip__name">TestCustomer</span>
+        </a>
+      </nav>
+
+      <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <!-- Мобильное меню -->
+    <div class="mobile-menu hidden" id="mobileMenu">
+      <div class="container mobile-menu__inner">
+        <a href="purchases.html" class="mobile-menu__link">Покупки</a>
+        <a href="sales.html" class="mobile-menu__link">Продажи</a>
+        <a href="messages.html" class="mobile-menu__link">Сообщения <span class="badge hidden" id="mobileMessagesBadge">0</span></a>
+        <a href="finance.html" class="mobile-menu__link">Финансы — <span id="mobileBalance">4 500 ₽</span></a>
+        <a href="seller.html?seller=TestCustomer" class="mobile-menu__link" data-profile-link>Мой профиль</a>
+        <a href="help.html" class="mobile-menu__link">Помощь и правила</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Основной контейнер страницы (до 1280px) -->
+  <main class="main">
+    <div class="container">
+      <div class="section-header-bar">
+        <h1 class="page-title">Сообщения</h1>
+      </div>
+      <div class="messenger-grid">
+        <div class="dialogs-list" id="dialogsList"></div>
+        <div class="chat-panel" style="border:none; border-radius:0; box-shadow:none;">
+          <div class="chat-panel__header">
+            <strong id="activeDialogTitle">Диалог</strong>
+            <span class="seller-info__meta">Чат защищён правилами PayVault</span>
+          </div>
+          <div class="chat-panel__messages" id="messengerScroll" aria-live="polite"></div>
+          <form class="chat-panel__form" id="messengerForm">
+            <input type="text" id="messengerInput" class="chat-panel__input" placeholder="Введите сообщение..." enterkeyhint="send" autocomplete="off" required>
+            <button type="submit" class="btn btn--primary btn--sm" style="height:36px;">Отправить</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Всплывающее уведомление -->
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <!-- Подвал сайта -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__left">
+        <span class="footer__brand">ООО «ПэйВолт» (PayVault)</span>
+        <span class="footer__copy">© 2026 payvault-market.ru — Безопасная биржа игровых товаров и цифровых сервисов для РФ и СНГ</span>
+      </div>
+      <div class="footer__links">
+        <a href="help.html">Правила площадки</a>
+        <a href="help.html">Безопасная сделка</a>
+        <a href="help.html">Пользовательское соглашение</a>
+        <a href="help.html">Контакты</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/data.js?v=13"></script>
+  <script src="../js/app.js?v=13"></script>
+</body>
+</html>

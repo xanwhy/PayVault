@@ -1,0 +1,135 @@
+/* ==========================================================================
+   PayVault — база
+   Переменные палитры, сброс стилей, типографика и общие утилиты.
+   ========================================================================== */
+
+:root {
+  --bg-page: #F1F5F9;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F8FAFC;
+  --bg-hover: #ECFDF5;
+  --color-primary-dark: #064E3B;
+  --color-accent: #10B981;
+  --color-accent-hover: #059669;
+  --color-accent-soft: #D1FAE5;
+  --text-main: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --border-color: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --danger: #DC2626;
+  --warning: #D97706;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 14px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  position: relative;
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(rgba(6, 78, 59, 0.085) 1px, transparent 1.4px),
+    linear-gradient(180deg, #E6F6EF 0%, var(--bg-page) 360px, #EDF1F6 100%);
+  background-size: 24px 24px, 100% 100%;
+  background-attachment: fixed, fixed;
+  color: var(--text-main);
+  line-height: 1.45;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Декоративный фон: мягкие цветовые пятна и тонкие кольца */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  z-index: -1;
+}
+
+body::before {
+  inset: -140px;
+  background-image:
+    radial-gradient(closest-side, rgba(16, 185, 129, 0.2), transparent 100%),
+    radial-gradient(closest-side, rgba(45, 212, 191, 0.14), transparent 100%),
+    radial-gradient(closest-side, rgba(59, 130, 246, 0.09), transparent 100%);
+  background-repeat: no-repeat;
+  background-size: 640px 540px, 540px 480px, 580px 500px;
+  background-position: 5% 10%, 94% 36%, 68% 98%;
+  animation: pv-bg-drift 34s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+body::after {
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 50% 50%, transparent 0 118px, rgba(16, 185, 129, 0.1) 119px 121px, transparent 122px),
+    radial-gradient(circle at 50% 50%, transparent 0 62px, rgba(6, 78, 59, 0.07) 63px 64px, transparent 65px);
+  background-repeat: no-repeat;
+  background-size: 360px 360px, 220px 220px;
+  background-position: right -120px top 200px, left -80px bottom 130px;
+}
+
+@keyframes pv-bg-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(26px, -20px, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(-20px, 16px, 0) scale(1.02);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
+}
+
+a {
+  color: var(--color-primary-dark);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Основной контейнер до 1280px */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 16px;
+}

@@ -1,0 +1,109 @@
+/* ==========================================================================
+   PayVault — страница лота
+   Карточка предложения, параметры заказа, блок оплаты и количество.
+   ========================================================================== */
+
+/* ==========================================================================
+   Страница лота и сделки (2 колонки: параметры заказа слева + чат справа)
+   ========================================================================== */
+.deal-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.deal-card__title {
+  margin: 0 0 12px;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--color-primary-dark);
+}
+
+.deal-specs {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 14px;
+}
+
+.deal-specs td {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 13px;
+}
+
+.deal-specs td:first-child {
+  color: var(--text-muted);
+  width: 40%;
+}
+
+.deal-specs td:last-child {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.escrow-banner {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  background-color: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  border-radius: var(--radius-md);
+  margin-bottom: 16px;
+  font-size: 12.5px;
+  color: var(--color-primary-dark);
+}
+
+.buy-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+}
+
+.qty-control {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.qty-control label {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.qty-control input {
+  width: 90px;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Отзывы о продавце */
+.seller-reviews {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color);
+}
+
+.seller-reviews__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.seller-reviews__list {
+  display: grid;
+  gap: 8px;
+}
